@@ -325,9 +325,9 @@ def hp_text(b):
     h = b["hp"]
     if b["family"] == "gnn":
         return (f"{h['num_layers']} layers, emb. {h['embedding_dim']}, hidden {h['hidden_channels']}, "
-                f"out {h['out_channels']}, lr {h['lr']:.1e}, batch {h['batch_size']}, {h['epochs']} ep., {h['num_neg']} neg.")
-    return (f"dim {h['dim']}, lr {h['lr']:.1e}, batch {h['batch_size']}, {h['epochs']} ep., "
-            f"{h['num_neg']} neg." + (f", $\\gamma$ {h['gamma']:g}" if "gamma" in h else ""))
+                f"out {h['out_channels']}, lr \\mbox{{{h['lr']:.1e}}}, batch {h['batch_size']}, {h['epochs']} ep., {h['num_neg']} neg.")
+    return (f"dim {h['dim']}, lr \\mbox{{{h['lr']:.1e}}}, batch {h['batch_size']}, {h['epochs']} ep., "
+            f"{h['num_neg']} neg." + (f", \\mbox{{$\\gamma$ {h['gamma']:g}}}" if "gamma" in h else ""))
 
 
 def tab_tuning():
