@@ -31,11 +31,11 @@ def framework():
         ax.text(2.6, (y0 + y1) / 2, name, **lane)
         ax.plot([5.6, 5.6], [y0 + 0.5, y1 - 0.5], color=LINE, lw=0.8)
 
-    kw = dict(tsize=T, lsize=L)
+    kw = dict(tsize=6.9, lsize=6.0)   # fits every label inside its box at print size
     yo, ho = 43, 12.5
     box(ax, 8, yo, 23, ho, "Visible network", ["supply links known", "before the disruption"], **kw)
-    box(ax, 36, yo, 25, ho, "Train a ranker", ["any family: co-supply,", "embedding, GNN, NBFNet"], **kw)
-    box(ax, 66, yo, 21, ho, "Scores s(c, v)", ["every customer", "and firm"], **kw)
+    box(ax, 36, yo, 25, ho, "Train a ranker", ["co-supply, embedding,", "GNN or NBFNet"], **kw)
+    box(ax, 66, yo, 21, ho, "Scores f(c, v)", ["every customer", "and firm"], **kw)
     arrow(ax, 31.4, yo + ho / 2, 35.6, yo + ho / 2)
     arrow(ax, 61.4, yo + ho / 2, 65.6, yo + ho / 2)
     box(ax, 92, yo, 27, ho, "Alternative tested", ["learned penalty: retrain", "for every risk target"],
@@ -43,7 +43,7 @@ def framework():
 
     yq, hq = 23, 12.5
     box(ax, 8, yq, 19, hq, "Query (c, s)", ["c loses", "supplier s"], fill=FILL_RISK, edge=RISK, **kw)
-    box(ax, 31, yq, 20, hq, "Candidates C(s)", ["products", "similar to s"], **kw)
+    box(ax, 31, yq, 20, hq, "Candidates", ["C(s): products", "similar to s"], **kw)
     box(ax, 55, yq, 18, hq, "Standardise", ["z-scores", "over C(s)"], **kw)
     box(ax, 77, yq, 20, hq, "Shift", ["rank by", r"$z(c,v)-\hat{\beta}\,r(v)$"], fill=FILL_ACC, edge=ACCENT,
         lw=1.3, **kw)
@@ -152,9 +152,8 @@ def task():
         ax.text(84.5, top - i * step, f"{i + 1}", ha="center", va="center", fontsize=6.2, color=MUTE)
     ax.text(101, top - (k - 1) * step - 5.4, f"top {k}", ha="center", va="center", fontsize=6.3, color=INK2)
     arrow(ax, 96.6, top - step, 105.2, top - step, color=ACCENT, lw=1.1)
-    ax.text(100, 6.0, "The correct answer stays in the top 3;\nthe top 3 now holds lower-risk firms.\n"
-            "No retraining; β comes from the buyer's\ntarget (Figure 1).", ha="center", va="center",
-            fontsize=6.3, color=INK2, linespacing=1.3)
+    ax.text(101, 11.5, "The correct answer stays in the top 3,\nwhich now holds lower-risk firms.", ha="center",
+            va="center", fontsize=6.3, color=INK2, linespacing=1.3)
     save(fig, "Figure_Task")
 
 

@@ -311,8 +311,8 @@ def tab_budget(a, d):
         for t in ("target10", "target20", "target30"):
             g, c = bud[m][t]["half"]["grid"], bud[m][t]["half"]["crc"]
             lab = name(m) if t == "target10" else ""
-            lines.append(f"{lab} & {t[6:]}\\% & {g['mean_test_risk_minus_alpha']:+.4f} & {g['share_within']:.2f} & "
-                         f"{g['hit_lost']:.3f} & {c['mean_test_risk_minus_alpha']:+.4f} & {c['share_within']:.2f} & "
+            lines.append(f"{lab} & {t[6:]}\\% & ${g['mean_test_risk_minus_alpha']:+.4f}$ & {g['share_within']:.2f} & "
+                         f"{g['hit_lost']:.3f} & ${c['mean_test_risk_minus_alpha']:+.4f}$ & {c['share_within']:.2f} & "
                          f"{c['hit_lost']:.3f} \\\\")
     lines += [r"\bottomrule", r"\end{tabular}"]
     (TAB / "budget_v5.tex").write_text("\n".join(lines) + "\n", encoding="utf-8")
